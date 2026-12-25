@@ -43,9 +43,14 @@ namespace LLib
         
         public void Update()
         {
+            if (CurrentState == null)
+                return;
+            
             var transition = GetTriggeredTransition();
             if (transition != null)
+            {
                 SetState(transition.TargetState);
+            }
 
             CurrentState?.OnUpdate();
         }
